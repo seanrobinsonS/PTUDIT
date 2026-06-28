@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Info } from "lucide-react";
+import AnimateOnScroll from "@/components/AnimateOnScroll";
 
 export const metadata: Metadata = {
-  title: "Product Catalog – Tropical Hardwood Species | PT UDIT",
+  title: "Product Catalog – FSC Certified Tropical Hardwood Species | PT UDIT",
   description:
-    "Browse PT UDIT's full catalog of Indonesian tropical hardwoods: teak, merbau, meranti, ulin ironwood, nyatoh, and kapur. Available in sawn timber, square-edged boards, beams, and custom dimensions.",
+    "Browse PT UDIT's full catalog of FSC certified Indonesian tropical hardwoods: teak, merbau, meranti, ulin ironwood, nyatoh, and kapur. Available in sawn timber, square-edged boards, beams, and custom dimensions.",
   alternates: { canonical: "https://ptudit.com/products" },
 };
 
@@ -152,30 +153,31 @@ const standardSpecs = [
   { label: "Packing", value: "Bundles in 20ft & 40ft containers. Dunnage & strapping included." },
   { label: "MOQ", value: "1 × 20ft container (approx. 20 CBM)" },
   { label: "Lead Time", value: "4–8 weeks from order confirmation" },
-  { label: "Documentation", value: "SVLK/V-Legal, Phytosanitary Certificate, Packing List, Invoice, BL, COO" },
+  { label: "Documentation", value: "FSC CoC, SVLK/V-Legal, Phytosanitary Certificate, Packing List, Invoice, Bill of Lading, COO" },
 ];
 
 export default function ProductsPage() {
   return (
     <>
       {/* Page hero */}
-      <section className="bg-[var(--forest)] py-20 lg:py-28" aria-labelledby="products-heading">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-[var(--forest-deep)] py-24 lg:py-32 relative overflow-hidden" aria-labelledby="products-heading">
+        <div className="absolute inset-0 opacity-30" style={{ background: "radial-gradient(ellipse 70% 60% at 70% 50%, #2d5a42, transparent)" }} aria-hidden="true" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-widest text-green-300 mb-4">
-              Product Catalog
+            <p className="text-xs font-semibold uppercase tracking-widest text-green-400 mb-4 hero-badge">
+              FSC Certified Product Catalog
             </p>
             <h1
               id="products-heading"
-              className="text-4xl sm:text-5xl font-bold text-white tracking-tight mb-6 leading-tight"
+              className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-6 leading-tight hero-line-1"
             >
               Indonesian Tropical
               <br />
-              Hardwood Species
+              <span className="gold-shimmer">Hardwood Species</span>
             </h1>
-            <p className="text-stone-300 text-lg leading-relaxed">
-              All species are sourced from our East Kalimantan concessions, SVLK-verified, and
-              available in a range of dimensions and grades to meet your project requirements.
+            <p className="text-stone-400 text-lg leading-relaxed hero-line-2">
+              All species are sourced from our FSC certified, SVLK verified East Kalimantan
+              concessions, available in a range of dimensions and grades to meet your exact project requirements.
             </p>
           </div>
         </div>
@@ -189,7 +191,7 @@ export default function ProductsPage() {
             {species.map((s, i) => (
               <article
                 key={s.name}
-                className="rounded-2xl border border-stone-200 overflow-hidden hover:border-[var(--teak-light)] hover:shadow-md transition-all"
+                className="card-glow rounded-2xl border border-stone-200 overflow-hidden bg-white"
                 aria-labelledby={`species-${i}`}
               >
                 {/* Header */}

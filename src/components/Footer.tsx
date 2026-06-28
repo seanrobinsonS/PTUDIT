@@ -63,7 +63,7 @@ export default function Footer() {
             <ul className="flex flex-col gap-3" role="list">
               <li className="flex items-start gap-3 text-sm text-stone-300">
                 <MapPin size={16} className="mt-0.5 shrink-0 text-green-400" aria-hidden="true" />
-                <span>Kelay District, Berau Regency<br />East Kalimantan, Indonesia</span>
+                <span>Jl. Kartini No. 26, Samarinda<br />East Kalimantan, Indonesia</span>
               </li>
               <li>
                 <a
@@ -76,11 +76,11 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="tel:+62"
+                  href="tel:+6205417427556"
                   className="flex items-center gap-3 text-sm text-stone-300 hover:text-white transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-white rounded"
                 >
                   <Phone size={16} className="shrink-0 text-green-400" aria-hidden="true" />
-                  +62 (0) — contact us
+                  +62 (0541) 742756
                 </a>
               </li>
               <li className="flex items-center gap-3 text-sm text-stone-300">

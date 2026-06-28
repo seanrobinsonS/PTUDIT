@@ -1,18 +1,25 @@
 import type { Metadata } from "next";
 import { Mail, Phone, MapPin, Clock, Globe } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
+import AnimateOnScroll from "@/components/AnimateOnScroll";
 
 export const metadata: Metadata = {
-  title: "Contact & Inquiry – PT UDIT | Request a Timber Quote",
+  title: "Contact and Inquiry – PT UDIT | Request a Timber Quote",
   description:
-    "Contact PT Utama Damai Indah Timber to request a quote for Indonesian tropical hardwood. Send your species, dimensions, volume, and destination — we respond within 48 hours.",
+    "Contact PT Utama Damai Indah Timber to request a quote for FSC certified Indonesian tropical hardwood. Send your species, dimensions, volume, and destination. We respond within 48 hours.",
   alternates: { canonical: "https://ptudit.com/contact" },
 };
 
 const contactDetails = [
   {
     icon: <MapPin size={18} aria-hidden="true" />,
-    label: "Address",
+    label: "Head Office",
+    value: "Jl. Kartini No. 26, Samarinda\nEast Kalimantan, Indonesia",
+    href: undefined,
+  },
+  {
+    icon: <MapPin size={18} aria-hidden="true" />,
+    label: "Operations",
     value: "Kelay District, Berau Regency\nEast Kalimantan, Indonesia",
     href: undefined,
   },
@@ -24,20 +31,20 @@ const contactDetails = [
   },
   {
     icon: <Phone size={18} aria-hidden="true" />,
-    label: "Phone / WhatsApp",
-    value: "+62 — contact us for number",
-    href: undefined,
+    label: "Phone",
+    value: "+62 (0541) 742756",
+    href: "tel:+6205417427556",
   },
   {
     icon: <Clock size={18} aria-hidden="true" />,
     label: "Business Hours",
-    value: "Mon – Fri  08:00 – 17:00 WITA\n(UTC+8, East Kalimantan Time)",
+    value: "Mon to Fri, 08:00 to 17:00 WITA\n(UTC+8, East Kalimantan Time)",
     href: undefined,
   },
   {
     icon: <Globe size={18} aria-hidden="true" />,
     label: "Export Markets",
-    value: "Asia · Europe · Middle East · Americas\nAustralia & Pacific",
+    value: "Asia, Europe, Middle East, Americas\nAustralia and Pacific",
     href: undefined,
   },
 ];
@@ -46,23 +53,24 @@ export default function ContactPage() {
   return (
     <>
       {/* Page hero */}
-      <section className="bg-[var(--forest)] py-20 lg:py-28" aria-labelledby="contact-heading">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-[var(--forest-deep)] py-24 lg:py-32 relative overflow-hidden" aria-labelledby="contact-heading">
+        <div className="absolute inset-0 opacity-25" style={{ background: "radial-gradient(ellipse 60% 70% at 20% 60%, #2d5a42, transparent)" }} aria-hidden="true" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-widest text-green-300 mb-4">
+            <p className="text-xs font-semibold uppercase tracking-widest text-green-400 mb-4 hero-badge">
               Get in Touch
             </p>
             <h1
               id="contact-heading"
-              className="text-4xl sm:text-5xl font-bold text-white tracking-tight mb-6 leading-tight"
+              className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-6 leading-tight hero-line-1"
             >
               Request a Quote or
               <br />
               Send an Inquiry
             </h1>
-            <p className="text-stone-300 text-lg leading-relaxed">
-              Tell us your species, dimensions, volume, and destination port. We'll respond
-              within 48 business hours with pricing, availability, and documentation details.
+            <p className="text-stone-400 text-lg leading-relaxed hero-line-2">
+              Tell us your species, dimensions, volume, and destination port. We will respond
+              within 48 business hours with pricing, availability, and full documentation details.
             </p>
           </div>
         </div>
@@ -145,19 +153,20 @@ export default function ContactPage() {
 
       {/* Location note */}
       <section className="py-12 bg-[var(--cream)] border-t border-stone-200" aria-label="Location">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <AnimateOnScroll className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-lg font-bold text-[var(--forest)] mb-3">
             Our Location in East Kalimantan
           </h2>
           <p className="text-sm text-stone-600 leading-relaxed">
-            Our operations are based in Kelay District, Berau Regency, East Kalimantan — reachable
-            by air to Tanjung Redeb (Berau Airport) from Balikpapan or Samarinda. We welcome
+            Our head office is located at Jl. Kartini No. 26, Samarinda, East Kalimantan.
+            Operations are based in Kelay District, Berau Regency, reachable by air to
+            Tanjung Redeb (Berau Airport) from Balikpapan or Samarinda. We welcome
             international buyers and industry partners for facility visits by prior arrangement.
           </p>
           <p className="text-xs text-stone-400 mt-3">
-            Nearest export ports: Samarinda · Balikpapan · Tarakan
+            Nearest export ports: Samarinda, Balikpapan, Tarakan
           </p>
-        </div>
+        </AnimateOnScroll>
       </section>
     </>
   );
